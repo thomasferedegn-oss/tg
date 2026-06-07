@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism English II - Parallel Exam Assessment</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for premium touch */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Premium Header -->
+    <header class="bg-indigo-900 text-white shadow-lg border-b border-indigo-950">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 text-indigo-950 p-2.5 rounded-xl font-bold shadow-md">
+                    <i class="fa-solid fa-plane-departure text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight">Tourism English II</h1>
+                    <p class="text-xs text-indigo-200 uppercase font-semibold tracking-wider">Parallel Exam Assessment</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <!-- Golden Voice British Narrator Widget -->
+                <div class="bg-indigo-950/60 px-3 py-1.5 rounded-lg flex items-center gap-2.5 border border-indigo-800">
+                    <button id="narrator-toggle" onclick="toggleSpeech()" class="text-amber-400 hover:text-amber-300 transition" title="Toggle Narrator Voice">
+                        <i id="narrator-icon" class="fa-solid fa-volume-high text-lg animate-pulse"></i>
+                    </button>
+                    <div class="text-left">
+                        <span class="text-[10px] block text-indigo-300 uppercase font-bold tracking-wider">British Narrator</span>
+                        <select id="voice-select" onchange="changeVoice()" class="bg-transparent text-xs text-white border-none outline-none cursor-pointer font-medium max-w-[120px]">
+                            <option value="en-GB" class="text-slate-900">Loading Voice...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Timer exactly configured as requested -->
+                <div id="timer" class="bg-slate-900/40 rounded-lg border border-red-500/30" style="text-align: right; font-weight: bold; color: #e74c3c; padding: 10px;">
+                    Time: 30m
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Container -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-grow">
+        
+        <!-- START / REGISTER SCREEN -->
+        <div id="register-screen" class="max-w-xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden transform transition duration-500 hover:scale-[1.01]">
+            <div class="p-8 bg-gradient-to-br from-indigo-900 to-indigo-800 text-white text-center relative">
+                <div class="absolute top-4 right-4 text-white/10 text-7xl font-extrabold select-none pointer-events-none">ENG</div>
+                <h2 class="text-2xl font-bold">Student Registration</h2>
+                <p class="text-indigo-200 mt-2 text-sm">Please fill in your authentic academic credentials to unlock and begin the parallel exam.</p>
+            </div>
+            
+            <form onsubmit="startExam(event)" class="p-8 space-y-6">
+                <div>
+                    <label class="block text-slate-700 text-sm font-semibold mb-2" for="student-name">
+                        <i class="fa-solid fa-user mr-2 text-indigo-600"></i>Full Name
+                    </label>
+                    <input type="text" id="student-name" required placeholder="Enter your full name" 
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all font-medium text-slate-800">
+                </div>
+                
+                <div>
+                    <label class="block text-slate-700 text-sm font-semibold mb-2" for="student-id">
+                        <i class="fa-solid fa-id-card mr-2 text-indigo-600"></i>Student ID Number
+                    </label>
+                    <input type="text" id="student-id" required placeholder="e.g., ETS/1234/18" 
+                        class="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition-all font-medium text-slate-800">
+                </div>
+
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-200 text-amber-800 text-xs flex gap-3">
+                    <i class="fa-solid fa-circle-info text-base mt-0.5 shrink-0 text-amber-600"></i>
+                    <div>
+                        <p class="font-bold">Exam Instructions & Weights:</p>
+                        <ul class="list-disc pl-4 mt-1 space-y-1">
+                            <li>You have exactly 30 minutes to complete all 28 multiple-choice questions.</li>
+                            <li><strong>Grading Weight:</strong> Each question is worth exactly <span class="font-bold">0.5 points</span> (Total: <span class="font-bold">14 points</span>).</li>
+                            <li>Instant feedback and bilingual explanations will guide your self-correction.</li>
+                            <li>Your final scorecard can be sent directly to your teacher via the integrated mail tool.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-indigo-950 font-extrabold text-lg py-4 px-6 rounded-xl transition duration-200 transform active:scale-95 shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+                    Start Exam Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- EXAM CONTENT SCREEN (Hidden initially) -->
+        <div id="exam-screen" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <!-- Left Side: Nav map & Status -->
+            <div class="lg:col-span-1 space-y-4 order-2 lg:order-1">
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 flex items-center justify-between">
+                        <span>Progress Grid</span>
+                        <span class="text-xs text-indigo-600 font-semibold" id="progress-text">0/28 Answered</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-4 gap-2" id="nav-grid">
+                        <!-- Dynamic nav buttons generated by JS -->
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-[11px] text-slate-500 font-medium">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 bg-indigo-600 rounded"></span> Active</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 bg-emerald-500 rounded"></span> Correct</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 bg-rose-500 rounded"></span> Wrong</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 border border-slate-300 rounded"></span> Unvisited</span>
+                    </div>
+                </div>
+
+                <!-- Student Info Card -->
+                <div class="bg-slate-100 rounded-xl border border-slate-200 p-4 text-xs space-y-2">
+                    <p class="text-slate-500 font-semibold uppercase tracking-wider">Candidate Details</p>
+                    <p class="font-bold text-slate-800 text-sm" id="candidate-display-name">-</p>
+                    <p class="text-slate-600" id="candidate-display-id">-</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Current Question Frame -->
+            <div class="lg:col-span-3 space-y-6 order-1 lg:order-2">
+                <!-- Question Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden relative" id="question-card">
+                    
+                    <!-- Question Header Bar -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap justify-between items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider" id="question-index-tag">
+                            Question 1 of 28
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold text-slate-500 uppercase" id="question-type">Dialogue</span>
+                            <button onclick="speakCurrentQuestion()" class="text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition" title="Speak Question">
+                                <i class="fa-solid fa-volume-high"></i> Listen
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <!-- Dialogue / Sentence Text Area -->
+                        <div class="bg-slate-50/50 rounded-2xl p-5 sm:p-6 border border-slate-100" id="question-content">
+                            <!-- Dynamic Content Inserted Here -->
+                        </div>
+
+                        <!-- Options Choices -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="options-container">
+                            <!-- Options Dynamically Inserted Here -->
+                        </div>
+
+                        <!-- Feedback and Bilingual Explanations Container -->
+                        <div id="feedback-panel" class="hidden transition-all duration-300">
+                            <!-- Dynamic success/error banner and explanations -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation Footer -->
+                    <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex justify-between items-center">
+                        <button onclick="prevQuestion()" id="btn-back" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold py-2.5 px-5 rounded-xl transition duration-200 flex items-center gap-2">
+                            <i class="fa-solid fa-chevron-left"></i> Back
+                        </button>
+                        
+                        <div class="flex gap-2">
+                            <button onclick="nextQuestion()" id="btn-skip" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 px-5 rounded-xl transition duration-200">
+                                Skip/Next <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                            <button onclick="triggerSubmitConfirmation()" id="btn-submit-quick" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-6 rounded-xl transition duration-200 shadow-md">
+                                Submit Exam <i class="fa-solid fa-paper-plane ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS / TEACHER SUMMARY SCREEN (Hidden initially) -->
+        <div id="results-screen" class="hidden space-y-8 max-w-4xl mx-auto">
+            <!-- Summary Header Scorecard -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden text-center p-8 sm:p-12 relative">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Exam Completed!</h2>
+                <p class="text-slate-500 mt-2 font-medium">Tourism English II Parallel Exam Report Card</p>
+                
+                <!-- Score Circle Indicator -->
+                <div class="my-8 inline-block relative">
+                    <div class="w-36 h-36 rounded-full border-8 border-slate-100 flex flex-col justify-center items-center mx-auto" id="score-circle">
+                        <span class="text-4xl font-extrabold text-indigo-950" id="score-text">0 / 14</span>
+                        <span class="text-xs font-semibold text-indigo-600 tracking-wide uppercase mt-1" id="percentage-text">0%</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl mx-auto mb-8 text-left text-sm">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <span class="text-slate-400 font-semibold block uppercase tracking-wider text-[10px]">Student Details</span>
+                        <p class="font-extrabold text-slate-800" id="result-name">-</p>
+                        <p class="text-slate-600" id="result-id">-</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                        <span class="text-slate-400 font-semibold block uppercase tracking-wider text-[10px]">Time Elapsed</span>
+                        <p class="font-extrabold text-slate-800" id="result-time-taken">0m 0s</p>
+                        <p class="text-slate-600">Max limit: 30 minutes</p>
+                    </div>
+                </div>
+
+                <!-- Action Hub -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a id="email-btn" href="#" class="bg-amber-500 hover:bg-amber-600 text-indigo-950 font-extrabold py-4 px-8 rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-envelope"></i> Send Report to Teacher
+                    </a>
+                    <button onclick="location.reload()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold py-4 px-8 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Restart Exam
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detailed Teacher Review Board / Score Matrix -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+                <div class="bg-slate-950 text-white p-6 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-lg font-bold">Teacher Grading Dashboard</h3>
+                        <p class="text-xs text-slate-400 mt-1">Detailed response audit for each of the 28 parallel questions (0.5 pt each)</p>
+                    </div>
+                    <button onclick="copyDetailedReportToClipboard()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 px-4 rounded-lg flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-copy"></i> Copy Data Log
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 font-semibold text-slate-700">
+                                <th class="p-4 w-16">Q.No</th>
+                                <th class="p-4">Context Question Preview</th>
+                                <th class="p-4">Selected Option</th>
+                                <th class="p-4">Correct Answer</th>
+                                <th class="p-4 text-center">Status</th>
+                                <th class="p-4 text-center">Weight</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-table-body" class="divide-y divide-slate-100 text-slate-600">
+                            <!-- Dynamic detailed audit logs generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Modal Confirmations -->
+    <div id="modal-container" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden px-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center animate-out duration-300">
+            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Are you absolutely sure?</h3>
+            <p class="text-slate-500 mt-2 text-sm" id="modal-desc">You are about to submit your exam. Unanswered questions will receive 0 marks.</p>
+            
+            <div class="mt-6 flex gap-3">
+                <button onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-4 rounded-xl transition">
+                    Keep Writing
+                </button>
+                <button onclick="submitExam()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl transition">
+                    Submit Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Overlay -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-800 text-xs font-semibold translate-y-24 opacity-0 transition duration-300 z-50">
+        <i class="fa-solid fa-check-circle text-emerald-400 text-base"></i>
+        <span id="toast-text">Success Message!</span>
+    </div>
+
+    <!-- Footer Copyright -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2026 Tourism English II Assessment Platform. Instructional &amp; Technical Development Framework.</p>
+        </div>
+    </footer>
+
+    <!-- Comprehensive JavaScript Logic Core -->
+    <script>
+        // 28 MCQs Dataset (with fixed spellings and corrected Question 28 logic)
+        const questions = [
+            {
+                id: 1,
+                type: "Dialogue",
+                context: `<strong>Passenger:</strong> I need to reach the terminal as fast as possible; what option do you suggest?<br>
+                          <strong>Clerk:</strong> Taking the express train is ____________, but it costs a bit more than the standard line.<br>
+                          <strong>Passenger:</strong> That's fine, saving time is my main priority.`,
+                options: {
+                    A: "quicker",
+                    B: "the quickest",
+                    C: "the most quick",
+                    D: "more quick"
+                },
+                correct: "B",
+                explainEN: "The superlative form 'the quickest' is necessary here since multiple travel options are implied, and saving time is stated as the absolute priority. Other options are grammatically incorrect forms of comparison.",
+                explainAM: "'the quickest' የሚለው የ'quick' ከፍተኛ ማነጻጸሪያ (superlative) ቅጽ ነው። ፍጥነት ዋነኛ ቅድሚያ የሚሰጠው በመሆኑና ሁሉንም አማራጮች ለማነጻጸር ስለታቀደ እሱ ተገቢ ነው። ሌሎቹ አማራጮች ሰዋሰዋዊ ስህተቶች ናቸው።"
+            },
+            {
+                id: 2,
+                type: "Dialogue",
+                context: `<strong>Traveler:</strong> Is the economy cabin too tight for an overnight flight?<br>
+                          <strong>Agent:</strong> Generally, passengers find that premium economy is _________________ than standard economy.<br>
+                          <strong>Traveler:</strong> In that case, I'll gladly pay extra to have that additional space.`,
+                options: {
+                    A: "more comfortable",
+                    B: "less comfortable",
+                    C: "cheaper",
+                    D: "slower"
+                },
+                correct: "A",
+                explainEN: "Since the traveler is willing to pay extra for extra space, premium economy must be 'more comfortable' than standard economy.",
+                explainAM: "ተጓዡ ለተጨማሪ ሰፊ ቦታ ክፍያ ለመጨመር ፍቃደኛ ስለሆነ፥ ፕሪሚየም ኢኮኖሚ ከስታንዳርድ ኢኮኖሚ 'more comfortable' (የበለጠ ምቹ) ነው ማለት ነው።"
+            },
+            {
+                id: 3,
+                type: "Dialogue",
+                context: `<strong>Sam:</strong> I’ve decided to backpack across Europe to see multiple countries!<br>
+                          <strong>Chris:</strong> That sounds amazing! Enjoy your __________!`,
+                options: {
+                    A: "trip",
+                    B: "tour",
+                    C: "journey",
+                    D: "all"
+                },
+                correct: "D",
+                explainEN: "All terms—'trip', 'tour', and 'journey'—are valid nouns used to describe travel across countries, making 'all' the correct choice.",
+                explainAM: "'Trip'፥ 'tour' እና 'journey' ሁሉም ቃላት በአገሮች መካከል የሚደረጉ ጉዞዎችን ለመግለጽ ስለሚያገለግሉ፥ 'all' (ሁሉም) የሚለው ትክክለኛ ምላሽ ነው።"
+            },
+            {
+                id: 4,
+                type: "Dialogue",
+                context: `<strong>A:</strong> Which route do you recommend for driving safely at night?<br>
+                          <strong>B:</strong> In my opinion, the highway is ___________ than the old country road.`,
+                options: {
+                    A: "more safer",
+                    B: "safer",
+                    C: "the most safer",
+                    D: "the safest"
+                },
+                correct: "B",
+                explainEN: "'Safer' is the correct comparative form of 'safe' for comparing two items. 'More safer' is a grammatically incorrect double comparative.",
+                explainAM: "በሁለት መንገዶች መካከል ንጽጽር እየተደረገ በመሆኑ 'safer' የሚለው የ'safe' ትክክለኛ ማነጻጸሪያ ቅጽ ነው። 'More safer' የሚለው ግን ድርብ ማነጻጸሪያ ሰዋሰዋዊ ስህተት ነው።"
+            },
+            {
+                id: 5,
+                type: "Dialogue",
+                context: `<strong>A:</strong> Is it hard to navigate the local subway system?<br>
+                          <strong>B:</strong> Booking tickets online makes it _________ than buying them at the crowded station kiosk.`,
+                options: {
+                    A: "easy",
+                    B: "the easiest",
+                    C: "easier",
+                    D: "more easier"
+                },
+                correct: "C",
+                explainEN: "'Easier' is the correct comparative degree for 'easy'. It compares two ticketing channels directly.",
+                explainAM: "'Easier' የሚለው የ'easy' ትክክለኛ ማነጻጸሪያ ቅጽ ነው። ይህ ቃል ሁለቱን የቲኬት መግዣ አማራጮች በቀጥታ ያነጻጽራል።"
+            },
+            {
+                id: 6,
+                type: "Sentence",
+                context: `Tourists frequently flock to this coastal village _________ its pristine beaches and historical landmarks.`,
+                options: {
+                    A: "because",
+                    B: "to",
+                    C: "because of",
+                    D: "in case"
+                },
+                correct: "C",
+                explainEN: "'Because of' is a preposition used before a noun phrase ('its pristine beaches...'). 'Because' would require a subject and verb clause.",
+                explainAM: "'Because of' የሚለው ሐረግ ከስም ሐረግ ('its pristine beaches...') በፊት የሚገባ መስተዋድድ ነው። 'Because' የሚለው ግን ባለቤትና ግስ የያዘ ሙሉ አረፍተ ነገር ይፈልጋል።"
+            },
+            {
+                id: 7,
+                type: "Sentence",
+                context: `What are the best resort destinations ___________ an all-inclusive winter holiday?`,
+                options: {
+                    A: "to",
+                    B: "for",
+                    C: "because",
+                    D: "in case"
+                },
+                correct: "B",
+                explainEN: "The preposition 'for' is used here to denote the purpose or target suitability of the destinations.",
+                explainAM: "እዚህ ጋር 'for' (ለ...) የሚለው መስተዋድድ የቦታዎቹን ዓላማ ወይም ተስማሚነት ለመግለጽ ያገለግላል።"
+            },
+            {
+                id: 8,
+                type: "Sentence",
+                context: `It is highly recommended to print your boarding pass __________ your smartphone battery dies.`,
+                options: {
+                    A: "to",
+                    B: "for",
+                    C: "because",
+                    D: "in case"
+                },
+                correct: "D",
+                explainEN: "'In case' is a conjunction used to indicate precaution or preparation for a potential future situation (the battery dying).",
+                explainAM: "'In case' (ምናልባት... ቢሆን በሚል ስጋት) ወደፊት ሊያጋጥም ለሚችል አስቸጋሪ ሁኔታ ቅድመ ዝግጅትን ለመግለጽ የሚገባ አያያዥ ነው።"
+            },
+            {
+                id: 9,
+                type: "Sentence",
+                context: `She is planning to travel to Kenya next autumn _________ experience the annual wildlife migration.`,
+                options: {
+                    A: "because",
+                    B: "to",
+                    C: "for",
+                    D: "because of"
+                },
+                correct: "B",
+                explainEN: "The infinitive 'to' is used to express the purpose of her travel ('to experience').",
+                explainAM: "የጉዞዋን ዓላማ ለመግለጽ 'to' የሚለው ኢንፊኒቲቭ እዚህ ጋር ጥቅም ላይ ውሏል ('ለማየት/ለመታዘብ')።"
+            },
+            {
+                id: 10,
+                type: "Sentence",
+                context: `The pilot decided to delay the scheduled takeoff __________ the weather conditions deteriorated rapidly.`,
+                options: {
+                    A: "because",
+                    B: "to",
+                    C: "because of",
+                    D: "in case"
+                },
+                correct: "A",
+                explainEN: "'Because' is correct because it is followed directly by a full subordinate clause containing a subject and a verb ('the weather conditions deteriorated...').",
+                explainAM: "'Because' (ምክንያቱም) ትክክለኛ አያያዥ ነው፤ ምክንያቱም በቀጥታ ባለቤትና ግስ የያዘ ሙሉ ዓረፍተ ነገር ይከተለዋል ('የአየር ሁኔታው በመበላሸቱ...')።"
+            },
+            {
+                id: 11,
+                type: "Dialogue",
+                context: `<strong>Traveler:</strong> Excuse me, I need to catch the shuttle heading downtown.<br>
+                          <strong>Dispatcher:</strong> When would you like to ________________?<br>
+                          <strong>Traveler:</strong> Right now.`,
+                options: {
+                    A: "return",
+                    B: "leave",
+                    C: "arrive",
+                    D: "come back"
+                },
+                correct: "B",
+                explainEN: "The traveler wants to catch a shuttle 'right now', making 'leave' (depart) the logical verb describing their imminent departure.",
+                explainAM: "ተጓዡ 'አሁንኑ' መጓዝ ስለፈለገ፥ 'leave' (መነሳት/መልቀቅ) የሚለው ቃል አመክንዮአዊ የሆነውን የጉዞ መነሻ ጊዜ ያመለክታል።"
+            },
+            {
+                id: 12,
+                type: "Dialogue",
+                context: `<strong>Conductor:</strong> Do you just need a single one-way ticket to Boston?<br>
+                          <strong>Passenger:</strong> No, a ___________ trip ticket, please, since I will be returning this Friday.`,
+                options: {
+                    A: "two-way",
+                    B: "round",
+                    C: "double",
+                    D: "reverse"
+                },
+                correct: "B",
+                explainEN: "A 'round' trip ticket is standard aviation/tourism vocabulary representing a journey to a destination and back.",
+                explainAM: "'Round' trip (የደርሶ መልስ) ትኬት ወደ መድረሻው ሄዶ ለመመለስ የሚያስችል የቱሪዝምና የጉዞ መደበኛ ቃል ነው።"
+            },
+            {
+                id: 13,
+                type: "Dialogue",
+                context: `<strong>Check-in Agent:</strong> Would you prefer an/a __________ seat or a window seat?<br>
+                          <strong>Passenger:</strong> Window, please?`,
+                options: {
+                    A: "aisle",
+                    B: "door",
+                    C: "corner",
+                    D: "edge"
+                },
+                correct: "A",
+                explainEN: "On airplanes, passengers are typically given a choice between an 'aisle' (passageway) seat or a window seat.",
+                explainAM: "በአውሮፕላን ውስጥ ተሳፋሪዎች በአብዛኛው በ 'aisle' (መተላለፊያ) ወንበር ወይም በመስኮት (window) ወንበር መካከል እንዲመርጡ ይጠየቃሉ።"
+            },
+            {
+                id: 14,
+                type: "Dialogue",
+                context: `<strong>Agent:</strong> And when are you planning to __________ from your vacation?<br>
+                          <strong>Customer:</strong> I’d like to come back tomorrow.`,
+                options: {
+                    A: "depart",
+                    B: "return",
+                    C: "leave",
+                    D: "arrive"
+                },
+                correct: "B",
+                explainEN: "The customer's phrase 'come back' is synonymous with 'return', which perfectly answers the agent's question.",
+                explainAM: "የደንበኛው 'come back' (መመለስ) የሚለው ሐረግ 'return' ከሚለው ቃል ጋር ተመሳሳይ ፍቺ ስላለው ትክክለኛ ምላሽ ነው።"
+            },
+            {
+                id: 15,
+                type: "Dialogue",
+                context: `<strong>Passenger:</strong> What track does the bullet train to Chicago use?<br>
+                          <strong>Clerk:</strong> The next train departs at 2:15 PM from ____________ 5.`,
+                options: {
+                    A: "gate",
+                    B: "quay",
+                    C: "platform",
+                    D: "door"
+                },
+                correct: "C",
+                explainEN: "In railway vocabulary, trains depart from designated numbered 'platforms'. 'Gates' are primarily associated with airports.",
+                explainAM: "በባቡር መጓጓዣ ውስጥ፥ ባቡሮች የሚነሱት ከቁጥር ከተሰጠው 'platform' (የባቡር መነሻ መድረክ) ነው። 'Gates' በአብዛኛው ለአውሮፕላን ማረፊያዎች ያገለግላል።"
+            },
+            {
+                id: 16,
+                type: "Dialogue",
+                context: `<strong>Guest:</strong> Thank you very much for helping me find my passport!<br>
+                          <strong>Concierge:</strong> You’re welcome! ________________!`,
+                options: {
+                    A: "Bon voyage!",
+                    B: "Enjoy your trip!",
+                    C: "Bon voyage!",
+                    D: "all"
+                },
+                correct: "D",
+                explainEN: "Both 'Bon voyage!' (wishing a good journey in French, standard in English) and 'Enjoy your trip!' are perfect polite parting phrases for tourists, making 'all' correct.",
+                explainAM: "'Bon voyage!' (በፈረንሳይኛ መልካም ጉዞ የሚገልጽ ሆኖ በእንግሊዝኛም በብዛት የሚሰራበት) እና 'Enjoy your trip!' ሁለቱም ለቱሪስቶች መልካም ምኞት መግለጫ በመሆናቸው 'all' ትክክል ነው።"
+            },
+            {
+                id: 17,
+                type: "Dialogue",
+                context: `<strong>Guide:</strong> Welcome! For your excursion tomorrow, "The train _____________ at 8:30 a.m. and arrives at 9:45 a.m."<br>
+                          <strong>Guest:</strong> Perfect. _____________________ is the total cost?`,
+                options: {
+                    A: "leaves / How much",
+                    B: "left / How many",
+                    C: "will leave / What price",
+                    D: "is leaving / How"
+                },
+                correct: "A",
+                explainEN: "The simple present 'leaves' is used for schedules/timetables. 'How much' is the standard question used to ask for prices.",
+                explainAM: "'leaves' የሚለው የአሁኑ ጊዜ (simple present) ለባቡር መርሃግብሮች ያገለግላል። 'How much' ደግሞ የዋጋ ጥያቄን ለመጠየቅ መደበኛ ቃል ነው።"
+            },
+            {
+                id: 18,
+                type: "Dialogue",
+                context: `<strong>Customer:</strong> Can I alter my booking to next weekend without paying extra?<br>
+                          <strong>Agent:</strong> _________________ there is a cancellation fee.<br>
+                          <strong>Customer:</strong> I understand, please let me know how much it is.`,
+                options: {
+                    A: "Therefore,",
+                    B: "On the other hand",
+                    C: "I'm afraid",
+                    D: "Certainly"
+                },
+                correct: "C",
+                explainEN: "'I'm afraid' is standard service English used as a polite introduction to unfortunate news or restrictions.",
+                explainAM: "'I'm afraid' (ያሳዝናል/እንደማይቻል እገምታለሁ) ደንበኛን ቅር የሚያሰኝ መረጃን በትህትና ለመግለጽ የሚያገለግል የደንበኞች አገልግሎት ቃል ነው።"
+            },
+            {
+                id: 19,
+                type: "Dialogue",
+                context: `<strong>Clerk:</strong> Our long-haul flights offer both ______________ and business class seating options.<br>
+                          <strong>Passenger:</strong> If I'd like the extra legroom for a long trip, what do you recommend?<br>
+                          <strong>Clerk:</strong> I’d recommend business class for that extra level of comfort.`,
+                options: {
+                    A: "luxury",
+                    B: "economy",
+                    C: "first-class",
+                    D: "luggage"
+                },
+                correct: "B",
+                explainEN: "Commercial flights are fundamentally categorized into 'economy' and business class. Economy is compared to business class here.",
+                explainAM: "የንግድ በረራዎች በዋናነት በ 'economy' (መካከለኛ) እና በቢዝነስ ክላስ ይመደባሉ። እዚህ ጋር ኢኮኖሚ ከቢዝነስ ክላስ ጋር እየተነጻጸረ ነው።"
+            },
+            {
+                id: 20,
+                type: "Dialogue",
+                context: `<strong>Agent:</strong> Regarding your positioning on the aircraft, do you have a seat preference?<br>
+                          <strong>Passenger:</strong> A ___________ seat, please. I’d like to see the view.<br>
+                          <strong>Agent:</strong> Noted. I have assigned you a seat by the window.`,
+                options: {
+                    A: "aisle",
+                    B: "middle",
+                    C: "window",
+                    D: "front"
+                },
+                correct: "C",
+                explainEN: "A 'window' seat is correct because the passenger explicitly expresses a desire to 'see the view' outside the aircraft.",
+                explainAM: "ተሳፋሪው 'እይታውን ማየት' እንደሚፈልግ ስለገለጸ፥ 'window' (መስኮት) ወንበር የሚለው ትክክለኛ ምላሽ ነው።"
+            },
+            {
+                id: 21,
+                type: "Dialogue",
+                context: `<strong>Guest:</strong> Can I obtain a full refund if my travel plans change?<br>
+                          <strong>Agent:</strong> This ticket is __________________ but changeable with a fee.<br>
+                          <strong>Guest:</strong> I see. I'll have to be very sure of my dates then.`,
+                options: {
+                    A: "non-refundable",
+                    B: "complimentary",
+                    C: "non-transferable",
+                    D: "fully flexible"
+                },
+                correct: "A",
+                explainEN: "A ticket that cannot be refunded but can be changed with a penalty fee is defined as 'non-refundable'.",
+                explainAM: "ከተቀየረ ክፍያ የሚከፈልበት ግን ገንዘብ የማይመለስበት ትኬት 'non-refundable' (ገንዘቡ የማይመለስ) ይባላል።"
+            },
+            {
+                id: 22,
+                type: "Dialogue",
+                context: `<strong>Passenger:</strong> What is the total cost of the subway transit ticket?<br>
+                          <strong>Agent:</strong> The ______________ is 120 dollars, including taxes.<br>
+                          <strong>Passenger:</strong> That is within my budget; let's book it.`,
+                options: {
+                    A: "receipt",
+                    B: "fine",
+                    C: "deposit",
+                    D: "fare"
+                },
+                correct: "D",
+                explainEN: "'Fare' is the dedicated English word for the cost of transport tickets (train, taxi, plane, subway).",
+                explainAM: "'Fare' (የጉዞ ክፍያ/ታሪፍ) ማለት ለሕዝብ መጓጓዣዎች (ባቡር፣ ታክሲ፣ አውሮፕላን) የሚከፈል የቲኬት ዋጋ ነው።"
+            },
+            {
+                id: 23,
+                type: "Dialogue",
+                context: `<strong>Agent:</strong> How can I assist you with your vacation arrangements today?<br>
+                          <strong>Guest:</strong> Hi, I’d like to reserve a trip to Paris for next month, please.<br>
+                          <strong>Agent:</strong> Certainly. Would you like a _____________ or a return ticket?`,
+                options: {
+                    A: "one-way",
+                    B: "free",
+                    C: "direct",
+                    D: "standard"
+                },
+                correct: "A",
+                explainEN: "The binary counterpart of a 'return' ticket in tourism vocabulary is a 'one-way' ticket.",
+                explainAM: "በቱሪዝም አጠቃቀም ውስጥ ከ 'return' (የደርሶ መልስ) ተቃራኒ የሆነው የትኬት ዓይነት 'one-way' (የአንድ አቅጣጫ) ትኬት ይባላል።"
+            },
+            {
+                id: 24,
+                type: "Dialogue",
+                context: `<strong>Agent:</strong> __________, that morning flight is completely full.<br>
+                          <strong>Guest:</strong> Oh no, I really need to get there that week.<br>
+                          <strong>Agent:</strong> Would you like an alternative? We have a flight leaving on the 11th.`,
+                options: {
+                    A: "I think",
+                    B: "I'm afraid",
+                    C: "Don't worry",
+                    D: "As you know"
+                },
+                correct: "B",
+                explainEN: "'I'm afraid' is the polite way of breaking the bad news that a morning flight is full.",
+                explainAM: "'I'm afraid' (ያሳዝናል/እንደማይቻል እሰጋለሁ) የሚለው ቃል የበረራ መሙላትን የመሰለ መጥፎ ዜናን በትህትና ለመግለጽ ይረዳል።"
+            },
+            {
+                id: 25,
+                type: "Dialogue",
+                context: `<strong>Customer:</strong> I am looking for the highest tier of comfort and an individual cabin space.<br>
+                          <strong>Agent:</strong> You should definitely book a _____________ ticket.<br>
+                          <strong>Customer:</strong> Please check the availability for me.`,
+                options: {
+                    A: "economy",
+                    B: "business-class",
+                    C: "first-class",
+                    D: "standby"
+                },
+                correct: "C",
+                explainEN: "'First-class' offers the highest standard of luxury, individual cabin partitions, and elite comfort in standard transport.",
+                explainAM: "'First-class' (የመጀመሪያ ደረጃ) ከፍተኛ የቅንጦት፣ የግል ካቢኔ እና ድንቅ ምቾትን የሚያቀርብ የጉዞ ደረጃ ነው።"
+            },
+            {
+                id: 26,
+                type: "Dialogue",
+                context: `<strong>Agent:</strong> Good morning, how can I ________ you today?<br>
+                          <strong>Customer:</strong> I need to find the platform for the inbound train.<br>
+                          <strong>Agent:</strong> It is located at the end of Hall B.`,
+                options: {
+                    A: "assist",
+                    B: "assure",
+                    C: "ask",
+                    D: "assign"
+                },
+                correct: "A",
+                explainEN: "'Assist' is a formal and polite synonym for 'help', perfectly suited for professional hospitality situations.",
+                explainAM: "'Assist' (ማገዝ/መርዳት) ለደንበኞች አገልግሎትና መስተንግዶ ላይ የሚውል የ'help' ጨዋነት የተሞላበት ሙያዊ አቻ ቃል ነው።"
+            },
+            {
+                id: 27,
+                type: "Sentence",
+                context: `The historic center is a prominent _______, home to the national museum, dozens of art galleries, and old theaters.`,
+                options: {
+                    A: "serene",
+                    B: "scenic",
+                    C: "bustling",
+                    D: "cultural hub"
+                },
+                correct: "D",
+                explainEN: "A 'cultural hub' represents a highly significant central area featuring cultural attractions such as museums, galleries, and historic theaters.",
+                explainAM: "'Cultural hub' (የባህል ማዕከል) ማለት እንደ ሙዚየሞች፣ የሥነ-ጥበብ ጋለሪዎችና ታሪካዊ ቲያትሮች ያሉ መስህቦችን ያቀፈ ቦታ ማለት ነው።"
+            },
+            {
+                id: 28,
+                type: "Sentence",
+                context: `The open-air bazaar was incredibly _______, packed with merchants calling out prices and crowds rushing to buy fresh food.`,
+                options: {
+                    A: "vibrant",
+                    B: "serene",
+                    C: "scenic",
+                    D: "cultural hub"
+                },
+                correct: "A",
+                explainEN: "'Vibrant' (energetic, lively, full of activity) is correct here because an open-air bazaar packed with yelling merchants and rushing crowds describes a highly active, lively atmosphere. 'Serene' means calm and peaceful, which is the exact opposite of a crowded bazaar.",
+                explainAM: "'Vibrant' (በእንቅስቃሴና በህይወት የተሞላ) የሚለው ቃል እዚህ ጋር ፍጹም ተስማሚ ነው፤ ምክንያቱም በነጋዴዎች ድምፅና በተጣደፉ ሰዎች የተሞላ የውጭ ገበያ ከፍተኛ እንቅስቃሴ ያለበትን ድባብ ይገልጻል። 'Serene' (ፀጥተኛ) የሚለው ግን ተቃራኒ ትርጉም አለው።"
+            }
+        ];
+
+        // Global State Variables
+        let currentIdx = 0;
+        let studentAnswers = Array(questions.length).fill(null);
+        let studentName = "";
+        let studentID = "";
+        let examStartTime = null;
+        let timerInterval = null;
+        let totalSeconds = 1800; // 30 minutes in seconds
+        let currentSpeech = null;
+        let selectedVoice = null;
+
+        // Initialize voices for Golden Voice Narrator
+        window.addEventListener('DOMContentLoaded', () => {
+            initVoices();
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = initVoices;
+            }
+        });
+
+        function initVoices() {
+            const voiceSelect = document.getElementById('voice-select');
+            if (!voiceSelect) return;
+            voiceSelect.innerHTML = '';
+            
+            const voices = window.speechSynthesis.getVoices();
+            // Filter specifically for British English voices
+            let ukVoices = voices.filter(v => v.lang.includes('GB') || v.name.toLowerCase().includes('british') || v.name.toLowerCase().includes('uk'));
+            
+            if (ukVoices.length === 0) {
+                ukVoices = voices.filter(v => v.lang.startsWith('en'));
+            }
+            if (ukVoices.length === 0) {
+                ukVoices = voices;
+            }
+
+            ukVoices.forEach((voice, i) => {
+                const opt = document.createElement('option');
+                opt.value = voice.name;
+                opt.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.name.includes('Google') || voice.lang === 'en-GB' || i === 0) {
+                    opt.selected = true;
+                    selectedVoice = voice;
+                }
+                voiceSelect.appendChild(opt);
+            });
+
+            if (ukVoices.length === 0) {
+                const opt = document.createElement('option');
+                opt.textContent = "No Speech Voices Found";
+                voiceSelect.appendChild(opt);
+            }
+        }
+
+        function changeVoice() {
+            const voiceSelect = document.getElementById('voice-select');
+            const voices = window.speechSynthesis.getVoices();
+            selectedVoice = voices.find(v => v.name === voiceSelect.value);
+            showToast("Narrator Voice Updated!");
+        }
+
+        // Narrator Controller
+        let isSpeakingEnabled = true;
+        function toggleSpeech() {
+            const icon = document.getElementById('narrator-icon');
+            if (isSpeakingEnabled) {
+                window.speechSynthesis.cancel();
+                isSpeakingEnabled = false;
+                icon.className = "fa-solid fa-volume-xmark text-slate-400";
+                showToast("Narrator Muted");
+            } else {
+                isSpeakingEnabled = true;
+                icon.className = "fa-solid fa-volume-high text-amber-400 animate-pulse";
+                showToast("Narrator Activated");
+                speakCurrentQuestion();
+            }
+        }
+
+        function speakText(text) {
+            if (!isSpeakingEnabled) return;
+            window.speechSynthesis.cancel();
+            
+            // Clean HTML tags from content
+            const cleanText = text.replace(/<\/?[^>]+(>|$)/g, "")
+                                  .replace(/____________/g, "blank")
+                                  .replace(/&nbsp;/g, " ");
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            }
+            utterance.rate = 0.95; // Golden slow paced accent
+            utterance.pitch = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakCurrentQuestion() {
+            const q = questions[currentIdx];
+            let narrationString = `Question ${q.id}. ${q.type}. `;
+            // Convert dialogue structure to voice friendly
+            let cleanedContext = q.context.replace(/<strong>Passenger:<\/strong>/gi, "Passenger says:")
+                                           .replace(/<strong>Clerk:<\/strong>/gi, "Clerk says:")
+                                           .replace(/<strong>Traveler:<\/strong>/gi, "Traveler says:")
+                                           .replace(/<strong>Agent:<\/strong>/gi, "Agent says:")
+                                           .replace(/<strong>Conductor:<\/strong>/gi, "Conductor says:")
+                                           .replace(/<strong>Sam:<\/strong>/gi, "Sam says:")
+                                           .replace(/<strong>Chris:<\/strong>/gi, "Chris says:")
+                                           .replace(/<strong>Guide:<\/strong>/gi, "Guide says:")
+                                           .replace(/<strong>Customer:<\/strong>/gi, "Customer says:")
+                                           .replace(/<strong>Guest:<\/strong>/gi, "Guest says:")
+                                           .replace(/<strong>A:<\/strong>/gi, "A says:")
+                                           .replace(/<strong>B:<\/strong>/gi, "B says:");
+            
+            narrationString += cleanedContext;
+            speakText(narrationString);
+        }
+
+        // Toast Messages
+        function showToast(text) {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-text').innerText = text;
+            toast.className = toast.className.replace('translate-y-24 opacity-0', 'translate-y-0 opacity-100');
+            setTimeout(() => {
+                toast.className = toast.className.replace('translate-y-0 opacity-100', 'translate-y-24 opacity-0');
+            }, 3000);
+        }
+
+        // Start Exam Handler
+        function startExam(e) {
+            e.preventDefault();
+            studentName = document.getElementById('student-name').value.trim();
+            studentID = document.getElementById('student-id').value.trim();
+            
+            if (!studentName || !studentID) {
+                showToast("Please enter correct values first!");
+                return;
+            }
+
+            // UI Transitions
+            document.getElementById('register-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+            
+            document.getElementById('candidate-display-name').innerText = studentName;
+            document.getElementById('candidate-display-id').innerText = "ID: " + studentID;
+            
+            examStartTime = new Date();
+            buildNavGrid();
+            renderQuestion();
+            startTimer();
+            showToast("Exam commenced. Good luck!");
+        }
+
+        // Timer Logic
+        function startTimer() {
+            const timerDiv = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerDiv.innerText = "Time Up!";
+                    timerDiv.style.color = "#ef4444";
+                    alert("Time is up! Your exam will now be automatically evaluated.");
+                    submitExam();
+                    return;
+                }
+                totalSeconds--;
+                const mins = Math.floor(totalSeconds / 60);
+                const secs = totalSeconds % 60;
+                timerDiv.innerText = `Time: ${mins}m ${secs < 10 ? '0' : ''}${secs}s`;
+            }, 1000);
+        }
+
+        // Navigation Grid Generator
+        function buildNavGrid() {
+            const navGrid = document.getElementById('nav-grid');
+            navGrid.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `nav-btn-${idx}`;
+                btn.className = "py-2 text-xs font-bold rounded-lg border text-center transition duration-150 transform active:scale-95";
+                btn.innerText = q.id;
+                btn.onclick = () => jumpToQuestion(idx);
+                updateNavBtnStyle(idx, btn);
+                navGrid.appendChild(btn);
+            });
+            updateProgressCounters();
+        }
+
+        function updateNavBtnStyle(idx, buttonElement = null) {
+            const btn = buttonElement || document.getElementById(`nav-btn-${idx}`);
+            if (!btn) return;
+
+            const selectedAns = studentAnswers[idx];
+            const isActive = idx === currentIdx;
+
+            let baseClass = "py-2 text-xs font-bold rounded-lg border text-center transition duration-150 transform active:scale-95 ";
+
+            if (selectedAns !== null) {
+                const isCorrect = selectedAns === questions[idx].correct;
+                if (isCorrect) {
+                    baseClass += "bg-emerald-500 text-white border-emerald-600";
+                } else {
+                    baseClass += "bg-rose-500 text-white border-rose-600";
+                }
+            } else {
+                baseClass += "bg-white text-slate-700 border-slate-200 hover:bg-slate-50";
+            }
+
+            if (isActive) {
+                baseClass += " ring-2 ring-indigo-600 ring-offset-2";
+            }
+
+            btn.className = baseClass;
+        }
+
+        function updateProgressCounters() {
+            const answeredCount = studentAnswers.filter(a => a !== null).length;
+            document.getElementById('progress-text').innerText = `${answeredCount}/${questions.length} Answered`;
+        }
+
+        // Render Question Card
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            
+            // Header
+            document.getElementById('question-index-tag').innerText = `Question ${q.id} of ${questions.length}`;
+            document.getElementById('question-type').innerText = q.type;
+
+            // Content
+            document.getElementById('question-content').innerHTML = q.context;
+
+            // Options Choice Generation
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+
+            const selectedAns = studentAnswers[currentIdx];
+
+            Object.entries(q.options).forEach(([key, value]) => {
+                const button = document.createElement('button');
+                button.className = `w-full text-left p-4 rounded-xl border-2 font-medium transition duration-200 flex items-center justify-between group active:scale-[0.99] `;
+                
+                // Content construction
+                button.innerHTML = `
+                    <span class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-indigo-100 text-slate-700 group-hover:text-indigo-900 font-bold flex items-center justify-center border border-slate-200 transition text-sm">${key}</span>
+                        <span class="text-slate-700 text-sm sm:text-base">${value}</span>
+                    </span>
+                    <span class="status-icon"></span>
+                `;
+
+                if (selectedAns === null) {
+                    // Quiz not answered yet
+                    button.classList.add('border-slate-200', 'hover:border-indigo-500', 'hover:bg-indigo-50/20');
+                    button.onclick = () => handleSelectOption(key);
+                } else {
+                    // Answered State Styles
+                    if (key === q.correct) {
+                        button.classList.add('border-emerald-500', 'bg-emerald-50/40');
+                        button.querySelector('.status-icon').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+                    } else if (key === selectedAns) {
+                        button.classList.add('border-rose-500', 'bg-rose-50/40');
+                        button.querySelector('.status-icon').innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>';
+                    } else {
+                        button.classList.add('border-slate-200', 'opacity-60');
+                    }
+                    button.disabled = true;
+                }
+
+                optContainer.appendChild(button);
+            });
+
+            // Control panel / detailed explanation
+            const feedbackPanel = document.getElementById('feedback-panel');
+            if (selectedAns !== null) {
+                const isCorrect = selectedAns === q.correct;
+                feedbackPanel.className = `p-5 rounded-2xl border-2 ${isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20'} space-y-4 block`;
+                feedbackPanel.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'} flex items-center justify-center text-sm">
+                            <i class="${isCorrect ? 'fa-solid fa-check' : 'fa-solid fa-xmark'}"></i>
+                        </div>
+                        <span class="font-bold text-sm ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                            ${isCorrect ? 'Excellent! Correct Answer (+0.5 Points)' : `Incorrect. Correct Answer: Option ${q.correct}`}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed pt-2 border-t border-slate-100">
+                        <div class="space-y-1">
+                            <span class="font-bold text-slate-500 uppercase block tracking-wider text-[10px]">English Explanation</span>
+                            <p class="text-slate-700">${q.explainEN}</p>
+                        </div>
+                        <div class="space-y-1 border-t md:border-t-0 md:border-l border-slate-200 pt-3 md:pt-0 md:pl-4 font-normal">
+                            <span class="font-bold text-indigo-700 uppercase block tracking-wider text-[10px]">የአማርኛ ማብራሪያ</span>
+                            <p class="text-indigo-950 font-medium">${q.explainAM}</p>
+                        </div>
+                    </div>
+                `;
+                // Automatically narrate translation/explanation if muting is active
+                speakText(isCorrect ? "Correct answer! " + q.explainEN : "Incorrect. The correct choice is " + q.correct + ". " + q.explainEN);
+            } else {
+                feedbackPanel.className = 'hidden';
+                speakCurrentQuestion();
+            }
+
+            // Quick navigation visibility configurations
+            document.getElementById('btn-back').disabled = currentIdx === 0;
+            
+            const isLast = currentIdx === questions.length - 1;
+            if (isLast) {
+                document.getElementById('btn-skip').innerText = "Finish Check";
+                document.getElementById('btn-submit-quick').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-skip').innerHTML = 'Skip/Next <i class="fa-solid fa-chevron-right"></i>';
+                document.getElementById('btn-submit-quick').classList.add('hidden');
+            }
+        }
+
+        // Selection Action Handler
+        function handleSelectOption(letter) {
+            studentAnswers[currentIdx] = letter;
+            updateNavBtnStyle(currentIdx);
+            updateProgressCounters();
+            renderQuestion();
+        }
+
+        // Back/Next Handlers
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                const prev = currentIdx;
+                currentIdx--;
+                updateNavBtnStyle(prev);
+                updateNavBtnStyle(currentIdx);
+                renderQuestion();
+            }
+        }
+
+        // Skip / Next Handler
+        function nextQuestion() {
+            if (currentIdx < questions.length - 1) {
+                const prev = currentIdx;
+                currentIdx++;
+                updateNavBtnStyle(prev);
+                updateNavBtnStyle(currentIdx);
+                renderQuestion();
+            } else {
+                triggerSubmitConfirmation();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            const prev = currentIdx;
+            currentIdx = idx;
+            updateNavBtnStyle(prev);
+            updateNavBtnStyle(currentIdx);
+            renderQuestion();
+        }
+
+        // Submission Logic
+        function triggerSubmitConfirmation() {
+            const unanswered = studentAnswers.filter(a => a === null).length;
+            const desc = unanswered > 0 
+                ? `You have ${unanswered} unanswered question(s). Unanswered questions will receive 0 marks. Confirm submission?`
+                : "You have answered all 28 questions. Are you ready to submit and calculate your grade?";
+            
+            document.getElementById('modal-desc').innerText = desc;
+            
+            const modal = document.getElementById('modal-container');
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-container').classList.add('hidden');
+        }
+
+        function submitExam() {
+            closeModal();
+            clearInterval(timerInterval);
+            window.speechSynthesis.cancel();
+
+            // Calculate Score metrics (each worth 0.5 pts)
+            let score = 0;
+            questions.forEach((q, idx) => {
+                if (studentAnswers[idx] === q.correct) {
+                    score++;
+                }
+            });
+
+            const earnedPoints = score * 0.5;
+            const totalPoints = questions.length * 0.5; // 14
+            const percent = Math.round((score / questions.length) * 100);
+            
+            const timeTakenSecs = 1800 - totalSeconds;
+            const minsSpent = Math.floor(timeTakenSecs / 60);
+            const secsSpent = timeTakenSecs % 60;
+
+            // Populating Summary Cards
+            document.getElementById('score-text').innerText = `${earnedPoints} / ${totalPoints}`;
+            document.getElementById('percentage-text').innerText = `${percent}%`;
+            
+            const circle = document.getElementById('score-circle');
+            if (percent >= 75) {
+                circle.className = "w-36 h-36 rounded-full border-8 border-emerald-500 flex flex-col justify-center items-center mx-auto text-emerald-800";
+            } else if (percent >= 50) {
+                circle.className = "w-36 h-36 rounded-full border-8 border-amber-500 flex flex-col justify-center items-center mx-auto text-amber-800";
+            } else {
+                circle.className = "w-36 h-36 rounded-full border-8 border-rose-500 flex flex-col justify-center items-center mx-auto text-rose-800";
+            }
+
+            document.getElementById('result-name').innerText = studentName;
+            document.getElementById('result-id').innerText = "ID: " + studentID;
+            document.getElementById('result-time-taken').innerText = `${minsSpent}m ${secsSpent}s`;
+
+            // Render Teacher Audit log dashboard
+            const tableBody = document.getElementById('audit-table-body');
+            tableBody.innerHTML = '';
+            
+            questions.forEach((q, idx) => {
+                const ans = studentAnswers[idx];
+                const isCorrect = ans === q.correct;
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                
+                tr.innerHTML = `
+                    <td class="p-4 font-bold text-slate-800 text-center">${q.id}</td>
+                    <td class="p-4"><p class="line-clamp-2 max-w-sm text-xs">${q.context}</p></td>
+                    <td class="p-4 text-center font-semibold text-xs text-slate-800">${ans || '<span class="text-rose-500 font-bold">None</span>'}</td>
+                    <td class="p-4 text-center font-semibold text-xs text-emerald-700">${q.correct}</td>
+                    <td class="p-4 text-center">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            <i class="${isCorrect ? 'fa-solid fa-check' : 'fa-solid fa-xmark'}"></i> ${isCorrect ? 'Correct' : 'Incorrect'}
+                        </span>
+                    </td>
+                    <td class="p-4 text-center font-bold text-xs ${isCorrect ? 'text-emerald-600' : 'text-slate-400'}">
+                        ${isCorrect ? '0.5' : '0.0'}
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            // Set up Email Mailto target with 0.5 weighting points
+            const emailSubject = encodeURIComponent(`Tourism English II Grade Report - ${studentName} (${studentID})`);
+            
+            let auditText = `Candidate: ${studentName}\nID Number: ${studentID}\nScore: ${earnedPoints}/${totalPoints} Points (${percent}%)\nTime spent: ${minsSpent}m ${secsSpent}s\n\n=== RESPONSE BREAKDOWN ===\n`;
+            questions.forEach((q, idx) => {
+                const pts = studentAnswers[idx] === q.correct ? '0.5' : '0.0';
+                auditText += `Q${q.id}: Selected [${studentAnswers[idx] || 'N/A'}] - Correct [${q.correct}] (${pts} Pts)\n`;
+            });
+            
+            const emailBody = encodeURIComponent(auditText);
+            document.getElementById('email-btn').href = `mailto:mesayferedegn2@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+
+            // Reveal Result UI
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            
+            speakText(`Exam complete! Well done ${studentName}. You scored ${earnedPoints} out of ${totalPoints} points. That is ${percent} percent.`);
+            showToast("Calculated grade. Dashboard generated.");
+        }
+
+        // Copy Text Data helper for teacher logs
+        function copyDetailedReportToClipboard() {
+            let score = 0;
+            questions.forEach((q, idx) => {
+                if (studentAnswers[idx] === q.correct) {
+                    score++;
+                }
+            });
+            const earnedPoints = score * 0.5;
+            const totalPoints = questions.length * 0.5; // 14
+            const percent = Math.round((score / questions.length) * 100);
+            
+            let report = `TOURISM ENGLISH II - COMPREHENSIVE SCORE LOG\n`;
+            report += `==============================================\n`;
+            report += `Candidate: ${studentName}\n`;
+            report += `ID Number: ${studentID}\n`;
+            report += `Final Score: ${earnedPoints}/${totalPoints} Points (${percent}%)\n`;
+            report += `Timestamp: ${new Date().toLocaleString()}\n`;
+            report += `==============================================\n`;
+            
+            questions.forEach((q, idx) => {
+                const earned = studentAnswers[idx] === q.correct ? '0.5' : '0.0';
+                report += `Q${q.id} [${q.type}] - Selected: ${studentAnswers[idx] || 'N/A'} | Correct: ${q.correct} | Points: ${earned}\n`;
+            });
+
+            // Fallback clipboard logic
+            const tempText = document.createElement("textarea");
+            tempText.value = report;
+            document.body.appendChild(tempText);
+            tempText.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempText);
+            
+            showToast("Teacher grade report copied to clipboard!");
+        }
+    </script>
+</body>
+</html>
